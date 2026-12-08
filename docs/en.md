@@ -1,6 +1,6 @@
 # Tidbyt
 
-Afficheurs pixel Tidbyt
+Control your Tidbyt pixel display from Gladys, through the Tidbyt cloud.
 
 ## Installation
 
@@ -10,11 +10,23 @@ Afficheurs pixel Tidbyt
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+In the Tidbyt mobile app, open the settings of your device and choose **Get API key**. In the **Configuration** tab of the integration, fill in:
+
+- **API key**: the token of the Tidbyt cloud API (kept secret);
+- **Device ID**: the identifier of your Tidbyt;
+- **Refresh interval**: how often the state is read (one minute minimum).
+
+The **Test the connection** button checks both values. The Tidbyt only has a cloud API: Gladys needs Internet access, and there is no local mode.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **Tidbyt** device appears in the Discovery tab. It has two features: **Brightness** (0 to 100 %, read and write) and **Automatic dimming** (on/off). Gladys reads the state of the display in the cloud at the chosen interval.
+
+## Scenes and dashboards
+
+- **Triggers**: _Brightness changed_ (changed outside Gladys, with the new and previous values) and _Tidbyt unreachable_ (the cloud stops answering).
+- **Actions**: _Send an image_ (a base64 WebP image of 64x32 pixels, made with Pixlet, shown once or kept in the rotation with an installation ID), _Remove an image_ and _Set the brightness_.
+- **Widget**: _Tidbyt_ shows the live brightness, the display status and _Night_ / _Day_ shortcuts.
 
 ## Help
 

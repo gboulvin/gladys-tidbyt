@@ -3,79 +3,99 @@
   "type": "device",
   "name": "Tidbyt",
   "description": {
-    "en": "Afficheurs pixel Tidbyt",
-    "fr": "Intégration Tidbyt pour Gladys Assistant.",
-    "de": "Tidbyt-Integration für Gladys Assistant.",
-    "es": "Integración de Tidbyt para Gladys Assistant."
+    "en": "Control your Tidbyt pixel display: brightness, images, scenes",
+    "fr": "Pilotez votre afficheur pixel Tidbyt : luminosité, images, scènes",
+    "de": "Steuern Sie Ihr Tidbyt-Pixeldisplay: Helligkeit, Bilder, Szenen",
+    "es": "Controle su pantalla de píxeles Tidbyt: brillo, imágenes, escenas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tidbyt:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tidbyt/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "In the Tidbyt mobile app, open your device settings, then \"Get API key\": copy the device ID and the API key here.",
+        "fr": "Dans l'application mobile Tidbyt, ouvrez les réglages de l'appareil puis « Get API key » : copiez ici l'identifiant et la clé d'API.",
+        "de": "Öffnen Sie in der Tidbyt-App die Geräteeinstellungen und „Get API key“: Kopieren Sie Geräte-ID und API-Schlüssel hierher.",
+        "es": "En la app móvil de Tidbyt, abra los ajustes del dispositivo y «Get API key»: copie aquí el ID del dispositivo y la clave de API."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://tidbyt.dev/docs/api/overview",
+          "label": {
+            "en": "Tidbyt API documentation",
+            "fr": "Documentation de l'API Tidbyt",
+            "de": "Tidbyt-API-Dokumentation",
+            "es": "Documentación de la API de Tidbyt"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_token",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Token of the Tidbyt cloud API (kept secret).",
+        "fr": "Jeton de l'API cloud Tidbyt (gardé secret).",
+        "de": "Token der Tidbyt-Cloud-API (geheim gehalten).",
+        "es": "Token de la API en la nube de Tidbyt (se mantiene secreto)."
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "device_id",
+      "type": "string",
+      "label": {
+        "en": "Device ID",
+        "fr": "Identifiant de l'appareil",
+        "de": "Geräte-ID",
+        "es": "ID del dispositivo"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Identifier of your Tidbyt in the cloud.",
+        "fr": "Identifiant de votre Tidbyt dans le cloud.",
+        "de": "Kennung Ihres Tidbyt in der Cloud.",
+        "es": "Identificador de su Tidbyt en la nube."
+      },
+      "placeholder": {
+        "en": "e.g. abcd1234",
+        "fr": "ex. abcd1234",
+        "de": "z. B. abcd1234",
+        "es": "p. ej. abcd1234"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the display state is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état de l'afficheur, en secondes (une minute minimum).",
+        "de": "Wie oft der Displayzustand gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del estado de la pantalla, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,94 +105,272 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "brightness_changed",
+      "label": {
+        "en": "Brightness changed",
+        "fr": "Luminosité modifiée",
+        "de": "Helligkeit geändert",
+        "es": "Brillo modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The brightness changed outside Gladys (Tidbyt app, auto-dim).",
+        "fr": "La luminosité a changé hors de Gladys (appli Tidbyt, variation auto).",
+        "de": "Die Helligkeit wurde außerhalb von Gladys geändert (Tidbyt-App, Auto-Dimmen).",
+        "es": "El brillo cambió fuera de Gladys (app Tidbyt, atenuación automática)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Tidbyt",
+            "fr": "Tidbyt",
+            "de": "Tidbyt",
+            "es": "Tidbyt"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "brightness",
+          "type": "number",
+          "label": {
+            "en": "New brightness (%)",
+            "fr": "Nouvelle luminosité (%)",
+            "de": "Neue Helligkeit (%)",
+            "es": "Nuevo brillo (%)"
+          }
+        },
+        {
+          "key": "previous_brightness",
+          "type": "number",
+          "label": {
+            "en": "Previous brightness (%)",
+            "fr": "Luminosité précédente (%)",
+            "de": "Vorherige Helligkeit (%)",
+            "es": "Brillo anterior (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_offline",
+      "label": {
+        "en": "Tidbyt unreachable",
+        "fr": "Tidbyt injoignable",
+        "de": "Tidbyt nicht erreichbar",
+        "es": "Tidbyt inaccesible"
+      },
+      "description": {
+        "en": "The Tidbyt cloud stopped answering for the display.",
+        "fr": "Le cloud Tidbyt ne répond plus pour l'afficheur.",
+        "de": "Die Tidbyt-Cloud antwortet für das Display nicht mehr.",
+        "es": "La nube de Tidbyt dejó de responder para la pantalla."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Tidbyt",
+            "fr": "Tidbyt",
+            "de": "Tidbyt",
+            "es": "Tidbyt"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "push_image",
+      "label": {
+        "en": "Send an image",
+        "fr": "Envoyer une image",
+        "de": "Bild senden",
+        "es": "Enviar una imagen"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Show a base64 WebP image (64x32, made with Pixlet) on the display.",
+        "fr": "Affiche sur l'afficheur une image WebP base64 (64x32, faite avec Pixlet).",
+        "de": "Zeigt ein Base64-WebP-Bild (64x32, mit Pixlet erstellt) auf dem Display.",
+        "es": "Muestra en la pantalla una imagen WebP en base64 (64x32, hecha con Pixlet)."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "image",
+          "type": "string",
+          "label": {
+            "en": "Image (base64 WebP)",
+            "fr": "Image (WebP base64)",
+            "de": "Bild (Base64-WebP)",
+            "es": "Imagen (WebP base64)"
+          },
+          "required": true
+        },
+        {
+          "key": "installation_id",
+          "type": "string",
+          "label": {
+            "en": "Installation ID",
+            "fr": "Identifiant d'installation",
+            "de": "Installations-ID",
+            "es": "ID de instalación"
+          },
+          "description": {
+            "en": "Keeps the image in the rotation under this ID. Empty: shown once.",
+            "fr": "Garde l'image dans la rotation sous cet identifiant. Vide : affichée une fois.",
+            "de": "Behält das Bild unter dieser ID in der Rotation. Leer: einmal angezeigt.",
+            "es": "Mantiene la imagen en la rotación con este ID. Vacío: se muestra una vez."
+          }
+        },
+        {
+          "key": "background",
+          "type": "boolean",
+          "label": {
+            "en": "In the background",
+            "fr": "En arrière-plan",
+            "de": "Im Hintergrund",
+            "es": "En segundo plano"
+          },
+          "description": {
+            "en": "Do not interrupt the current display.",
+            "fr": "N'interrompt pas l'affichage en cours.",
+            "de": "Unterbricht die aktuelle Anzeige nicht.",
+            "es": "No interrumpe la imagen actual."
+          },
+          "default": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "pushed",
+          "type": "boolean",
+          "label": {
+            "en": "Image sent",
+            "fr": "Image envoyée",
+            "de": "Bild gesendet",
+            "es": "Imagen enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "remove_installation",
+      "label": {
+        "en": "Remove an image",
+        "fr": "Retirer une image",
+        "de": "Bild entfernen",
+        "es": "Quitar una imagen"
+      },
+      "description": {
+        "en": "Remove an image kept in the rotation by its installation ID.",
+        "fr": "Retire de la rotation une image gardée, par son identifiant d'installation.",
+        "de": "Entfernt ein in der Rotation gehaltenes Bild anhand seiner Installations-ID.",
+        "es": "Quita de la rotación una imagen guardada, por su ID de instalación."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "installation_id",
+          "type": "string",
+          "label": {
+            "en": "Installation ID",
+            "fr": "Identifiant d'installation",
+            "de": "Installations-ID",
+            "es": "ID de instalación"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "removed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Image removed",
+            "fr": "Image retirée",
+            "de": "Bild entfernt",
+            "es": "Imagen quitada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_brightness",
+      "label": {
+        "en": "Set the brightness",
+        "fr": "Régler la luminosité",
+        "de": "Helligkeit einstellen",
+        "es": "Ajustar el brillo"
+      },
+      "description": {
+        "en": "Set the display brightness, from 0 to 100%.",
+        "fr": "Règle la luminosité de l'afficheur, de 0 à 100 %.",
+        "de": "Stellt die Helligkeit des Displays von 0 bis 100 % ein.",
+        "es": "Ajusta el brillo de la pantalla, de 0 a 100 %."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "brightness",
+          "type": "number",
+          "label": {
+            "en": "Brightness (%)",
+            "fr": "Luminosité (%)",
+            "de": "Helligkeit (%)",
+            "es": "Brillo (%)"
+          },
+          "required": true,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "outputs": [
+        {
+          "key": "brightness",
+          "type": "number",
+          "label": {
+            "en": "Brightness applied (%)",
+            "fr": "Luminosité appliquée (%)",
+            "de": "Angewendete Helligkeit (%)",
+            "es": "Brillo aplicado (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "tidbyt_status",
+      "label": {
+        "en": "Tidbyt",
+        "fr": "Tidbyt",
+        "de": "Tidbyt",
+        "es": "Tidbyt"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Live brightness, display status and night/day shortcuts.",
+        "fr": "Luminosité en direct, état de l'afficheur, raccourcis nuit/jour.",
+        "de": "Live-Helligkeit, Displaystatus und Nacht-/Tag-Schnellwahl.",
+        "es": "Brillo en directo, estado de la pantalla y atajos noche/día."
+      },
+      "icon": "monitor",
       "action_timeout_seconds": 15
     }
   ]

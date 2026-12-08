@@ -12,6 +12,18 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Tidbyt integration, created from the Gladys JavaScript template.
+- Tidbyt integration (cloud API): a `Tidbyt` device with brightness and automatic dimming, polled at the configured interval.
+- Scene triggers `brightness_changed` and `device_offline`.
+- Scene actions to send an image, remove an image and set the brightness.
+- `Tidbyt` dashboard widget (live brightness, status, night/day shortcuts) and a "Test the connection" button.
+- Descriptions and all manifest texts in English, French, German and Spanish; documentation in the four languages; new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, weather driver, scene trigger, action and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tidbyt/commits/main
