@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - Tidbyt integration (cloud API): a `Tidbyt` device with brightness and automatic dimming, polled at the configured interval.
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather driver, scene trigger, action and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tidbyt/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-tidbyt/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-tidbyt/releases/tag/v1.1.0
